@@ -1,6 +1,5 @@
 from typing import Any
 
-
 class PIDController:
     def __init__(self, kp: float, ki: float, kd: float) -> None:
         self.kp = kp
@@ -28,9 +27,15 @@ class PIDController:
 class CartPoleController:
     def __init__(self) -> None:
         self.desired_angle = 0.0
-        self.angle_pd = PIDController(kp=1.0, ki=0.0, kd=1.0) # Using a PD controller
+        self.desired_position = 0.0
+        self.angle_pd = PIDController(kp=50, ki=0, kd=100) # Using a PD controller
+        self.position_pd = PIDController(kp=1, ki=0.0, kd=100) 
 
     def next_action(self, obs: Any) -> int:
         angle = float(obs[2])
-        error = self.desired_angle - angle
-        return 1 if self.angle_pd._compute(error) < 0 else 0
+        position = float(obs[0])
+        angle_error = self.desired_angle - angle
+        position_error = self.desired_position - position
+
+        out = self.angle_pd._compute(angle_error) + self.position_pd._compute(position_error)
+        return 1 if out < 0 else 0
