@@ -2,7 +2,14 @@
 
 Just a quick pid stop. Hitting the gym, relearning basic controls.
 
-https://github.com/user-attachments/assets/4fad2a56-8026-44c4-8270-50be87810d47
+https://github.com/user-attachments/assets/4445d37c-afb7-4425-9639-eec1050b7f0f
+
+
+<details><summary>Just angle PD controller</summary>
+
+https://github.com/user-attachments/assets/72614035-a55d-4444-b08a-5182ecc7e10c
+
+</details>
 
 ## References 📚
 
