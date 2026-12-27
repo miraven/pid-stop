@@ -28,7 +28,7 @@ class CartPoleController:
     def __init__(self) -> None:
         self.desired_angle = 0.0
         self.desired_position = 0.0
-        self.angle_pd = PIDController(kp=50, ki=0, kd=100) # Using a PD controller
+        self.angle_pd = PIDController(kp=5, ki=0, kd=100) # Using a PD controller
         self.position_pd = PIDController(kp=1, ki=0.0, kd=100) 
 
     def next_action(self, obs: Any) -> int:
